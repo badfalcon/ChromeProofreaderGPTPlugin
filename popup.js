@@ -46,7 +46,7 @@ chrome.storage.sync.get(['apiKey', 'model', 'prompt'], (result) => {
     }else {
         document.getElementById('model').innerText = "未設定"
     }
-    if (result.customPrompt) {
+    if (result.prompt) {
         document.getElementById('prompt').value = result.prompt;
     } else {
         document.getElementById('prompt').value = defaultPrompt;
