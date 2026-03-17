@@ -34,6 +34,13 @@ const defaultPrompt = `取引先に送る文章を校正してください。
 - 敬語は取引関係に相応しいものを使用してください。
 - 内容が正確であることを確認してください。`
 
+// デフォルトプロンプトをpopup/optionsから取得できるようにする
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    if (message.type === "getDefaultPrompt") {
+        sendResponse({defaultPrompt: defaultPrompt});
+    }
+});
+
 chrome.runtime.onInstalled.addListener(() => {
     chrome.contextMenus.create({
         id: "proofreadText",
