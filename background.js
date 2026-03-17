@@ -54,7 +54,7 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
             if (chrome.runtime.lastError || !results || !results.length) {
                 return;  // Permission error, tab closed, etc.
             }
-            if (results[0] !== true) {
+            if (results[0].result !== true) {
                 await chrome.scripting.insertCSS({
                     target: {tabId: tab.id},
                     files: ['proofreaderPlugin.css']
