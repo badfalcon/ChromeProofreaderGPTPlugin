@@ -183,7 +183,7 @@ async function proofreadText(text, prompt, apiKey, model) {
         }
     } catch (error) {
         console.error("APIエラー:", error);
-        throw new Error("校正中にエラーが発生しました。: " + error.message);
+        throw error;
     }
 }
 
